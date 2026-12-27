@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screwdriver</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 9vw;
+      font-weight: bold;
+      text-align: center;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="word">Screwdriver</div>
+
+  <script>
+    const types = [
+      "Screwdriver",
+      "Flathead",
+      "Phillips",
+      "Pozidriv",
+      "Torx",
+      "Hex",
+      "Allen",
+      "Robertson",
+      "Tri-Wing",
+      "Spanner",
+      "Pentalobe",
+      "Clutch",
+      "JIS",
+      "Frearson",
+      "Bristol",
+      "Tri-Groove",
+      "Security Torx",
+      "Double-Square",
+      "Tri-Angle"
+    ];
+
+    let index = 0;
+    const wordEl = document.getElementById("word");
+
+    function nextType() {
+      index = (index + 1) % types.length;
+      wordEl.textContent = types[index];
+      document.title = types[index];
+    }
+
+    document.body.addEventListener("click", nextType);
+    document.body.addEventListener("keydown", (e) => {
+      if (e.code === "Space" || e.code === "Enter") {
+        nextType();
+      }
+    });
+  </script>
+</body>
+</html>
